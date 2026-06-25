@@ -6,7 +6,10 @@ from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.user import UserCreate
 
-
+from app.core.security import (
+    verify_password,
+    create_access_token,
+)
 class AuthService:
 
     def __init__(self, db: Session):
@@ -26,3 +29,23 @@ class AuthService:
         )
 
         return self.user_repo.create(user)
+    def login(self, email: str, password: str):
+        user = self.user_repo.get_by_email(email)
+
+        if not user:
+            raise ValueError("Invalid email or password")
+
+        if not verify_password(
+            password,
+            user.hashed_password,
+        ):
+            raise ValueError("Invalid email or password")
+        token = create_access_token(
+            {"sub": user.email}
+        )
+
+        return {
+            "access_token": token,
+            "token_type": "bearer",
+        }
+    
