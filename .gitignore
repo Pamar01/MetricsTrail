@@ -1,0 +1,23 @@
+# python 
+__pycaches__/
+*.py[cod]
+*.pyo
+
+# virtual environments 
+.venv/
+venv
+
+# environment variables
+.env
+
+#IDE
+.vscode/
+.idea/
+# Testing and coverage 
+.pytest_caches/
+.coverage
+htmlcov/
+
+# os files
+.DS_Store
+Thumbs.db
