@@ -1,20 +1,17 @@
-from pydantic import BaseModel, EmailStr
-
-class usercreate(BaseModel):
-    email:EmailStr
-    password: str
-    full_name: str |None=None
+from pydantic import BaseModel, EmailStr, Field
 
 
-class userlogin(BaseModel):
-    email:EmailStr
-    password: str
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+    full_name: str | None = None
 
-class userResponse(BaseModel):
+
+class UserResponse(BaseModel):
     id: int
     email: EmailStr
-    full_name: str |None
+    full_name: str | None
 
-    model_config={
-        "from_atributes":True
+    model_config = {
+        "from_attributes": True
     }

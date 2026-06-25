@@ -1,14 +1,14 @@
 from fastapi import FastAPI
 
-app=FastAPI(
-    title="MetricsTrail API",
-    version="0.1.0",
+from app.api.v1.auth import router as auth_router
+
+app = FastAPI(
+    title="MetricsTrail",
 )
+
+app.include_router(auth_router)
+
+
 @app.get("/")
-async def root():
-    return {"message": "Welcome to MetricsTrail"}
-
-@app.get("/health")
-async def health():
-    return {"Status": "healthy "}
-
+def root():
+    return {"message": "MetricsTrail API"}
